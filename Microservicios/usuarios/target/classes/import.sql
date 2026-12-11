@@ -1,1 +1,0 @@
--- Sin uso. Los datos de demo se crean en DatosDemo.java (usuarios y catalogo-precios).
