@@ -5,6 +5,8 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/Microservicios/usuarios/pom.xml" />
+        <option value="$PROJECT_DIR$/Microservicios/ofertas/pom.xml" />
+        <option value="$PROJECT_DIR$/Microservicios/catalogo-precios/pom.xml" />
       </list>
     </option>
   </component>

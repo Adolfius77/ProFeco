@@ -23,11 +23,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Recorrido 2.
- * POST /api/ofertas   rol ESTABLECIMIENTO (lo exige el gateway). Guarda y publica OfertaCreada.
- * GET  /api/ofertas   cualquier rol. Ofertas vigentes, la mas reciente primero.
- */
+
 @Path("/api/ofertas")
 @Produces(MediaType.APPLICATION_JSON)
 public class OfertaResource {

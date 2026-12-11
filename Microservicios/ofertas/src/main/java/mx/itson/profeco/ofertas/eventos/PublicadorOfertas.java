@@ -8,7 +8,6 @@ import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 import org.jboss.logging.Logger;
 
-/** Publica OfertaCreada como JSON en el exchange profeco.ofertas con routing key oferta.creada. */
 @ApplicationScoped
 public class PublicadorOfertas {
 

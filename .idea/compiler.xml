@@ -7,11 +7,15 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="usuarios" />
+        <module name="ofertas" />
+        <module name="catalogo-precios" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="catalogo-precios" options="-parameters" />
+      <module name="ofertas" options="-parameters" />
       <module name="usuarios" options="-parameters" />
     </option>
   </component>
