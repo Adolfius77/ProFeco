@@ -1,0 +1,56 @@
+# Nginx para la SPA. Lo procesa envsubst al arrancar el contenedor: solo se reemplaza ${PROFECO_CSP_CONNECT}.
+# Certificados esperados (montados como volumen, nunca dentro de la imagen):
+#   /etc/nginx/certs/tls.crt  y  /etc/nginx/certs/tls.key
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name _;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name _;
+
+    ssl_certificate     /etc/nginx/certs/tls.crt;
+    ssl_certificate_key /etc/nginx/certs/tls.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_session_cache   shared:SSL:10m;
+
+    root  /usr/share/nginx/html;
+    index index.html;
+    server_tokens off;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' ${PROFECO_CSP_CONNECT}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # Nota: no se usa add_header dentro de location porque anularía las cabeceras de seguridad de arriba;
+    # el caché se controla con "expires".
+
+    # Archivos con hash en el nombre: se pueden cachear mucho tiempo
+    location /assets/ {
+        expires 1y;
+        try_files $uri =404;
+    }
+
+    # config.js cambia por entorno: nunca en caché
+    location = /config.js {
+        expires -1;
+        try_files $uri =404;
+    }
+
+    # Rutas de la SPA (/ofertas, /login, ...) → index.html, siempre revalidado
+    location / {
+        expires -1;
+        try_files $uri $uri/ /index.html;
+    }
+}

@@ -1,0 +1,30 @@
+# FRAGMENTO de ejemplo para el docker-compose del equipo (todavía no existe en el repo).
+# Copia el servicio "web" al compose principal; ahí ya deberían estar la red profeco-net y el api-gateway.
+#
+# Para probar solo el frontend:
+#   sh web/deploy/generar-cert-dev.sh
+#   docker compose -f web/deploy/docker-compose.web.yml up --build
+services:
+  web:
+    build:
+      context: ..
+    image: profeco-web
+    ports:
+      - "443:443"
+      - "80:80"
+    environment:
+      # Dirección del gateway TAL COMO LA VE EL NAVEGADOR (no el nombre interno del contenedor).
+      # Vacío = mismo host que la página, puerto 8443.
+      PROFECO_API_BASE_URL: ""
+      # PROFECO_WS_URL: "wss://profeco.local:8443/ws/ofertas"
+      # Debe incluir el origen del gateway si cambias el host/puerto
+      PROFECO_CSP_CONNECT: "https://*:8443 wss://*:8443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    networks:
+      - profeco-net
+    restart: unless-stopped
+
+networks:
+  profeco-net:
+    name: profeco-net
