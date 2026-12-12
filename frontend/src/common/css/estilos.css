@@ -942,3 +942,80 @@ progress {
   padding-top: 1rem;
   border-top: 1px solid var(--c-borde);
 }
+
+.cabecera {
+  background: color-mix(in srgb, var(--c-superficie) 82%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  backdrop-filter: saturate(160%) blur(10px);
+}
+
+.navegacion__enlace {
+  position: relative;
+  transition: background 0.15s, color 0.15s;
+}
+
+@media (min-width: 52rem) {
+  .navegacion__enlace.active {
+    background: transparent;
+    color: var(--c-primario-oscuro);
+  }
+  .navegacion__enlace.active::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--c-primario);
+  }
+}
+
+.lista-tarjetas .tarjeta {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .lista-tarjetas .tarjeta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(16 24 22 / 14%);
+  }
+  /* Las ofertas conservan su borde dorado de arriba */
+  .lista-tarjetas .tarjeta:not(.oferta):hover {
+    border-color: var(--c-primario);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lista-tarjetas .tarjeta {
+    transition: none;
+  }
+  .lista-tarjetas .tarjeta:hover {
+    transform: none;
+  }
+}
+
+.oferta__precio {
+  font-size: 2.1rem;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--c-primario);
+  margin-block: 0.15rem;
+}
+
+.oferta__tienda {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--c-tenue);
+}
+
+body {
+  background-color: var(--c-fondo);
+  background-image: radial-gradient(
+    ellipse 70rem 28rem at 50% 0,
+    color-mix(in srgb, var(--c-primario) 13%, transparent),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+}
