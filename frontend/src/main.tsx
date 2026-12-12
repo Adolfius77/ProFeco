@@ -9,7 +9,7 @@ if (!raiz) throw new Error('Falta el elemento #root en index.html');
 
 createRoot(raiz).render(
   <StrictMode>
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter>
       <App />
     </BrowserRouter>
   </StrictMode>,

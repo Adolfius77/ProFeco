@@ -16,7 +16,7 @@ const json = (estado: number, cuerpo: unknown) =>
 
 function montar() {
   return render(
-    <MemoryRouter initialEntries={['/registro']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <MemoryRouter initialEntries={['/registro']}>
       <App wsUrl="ws://prueba/ws/ofertas" />
     </MemoryRouter>,
   );

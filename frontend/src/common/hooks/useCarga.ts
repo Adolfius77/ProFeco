@@ -37,7 +37,9 @@ export function useCarga<T>(
         if (!controlador.signal.aborted) setCargando(false);
       });
     return () => controlador.abort();
-  }, [...dependencias, version]);
+    // Las dependencias vienen definidas por cada consumidor del hook.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [...dependencias, mensajePorDefecto, version]);
 
   const recargar = useCallback(() => setVersion((v) => v + 1), []);
   return { datos, cargando, error, recargar };

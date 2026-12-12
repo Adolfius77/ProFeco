@@ -27,16 +27,13 @@ GitProfe/
 │   ├── retroalimentacion/    reportes, calificaciones, wishlist y evento ReporteValidado
 │   ├── sanciones/            conteo por tienda y amonestaciones
 │   └── notificaciones/       consume OfertaCreada y la empuja por WebSocket
-├── frontend/                 React servido por Nginx en 443 (ver frontend/ARQUITECTURA.md)
+├── frontend/                 React servido por Nginx en 443
 ├── infra/
 │   ├── mysql/init/           crea las 5 bases y un usuario por base
 │   ├── rabbitmq/             exchanges, colas, bindings y un usuario por servicio
 │   ├── jwt/                  generador de llaves del JWT (las llaves no se suben)
 │   └── certs/                generador del certificado HTTPS (los .pem no se suben)
-├── scripts/                  probar-todo.ps1 y la prueba de punta a punta
-└── docs/
-    ├── diagramas/            clases (PlantUML), componentes y despliegue (StarUML) y sus PNG
-    └── pruebas/              checklist antes de grabar
+└── scripts/                  probar-todo.ps1 y la prueba de punta a punta
 ```
 
 ## Levantar todo
@@ -60,7 +57,7 @@ bash infra/certs/generar-certs.sh 192.168.1.50
 powershell -ExecutionPolicy Bypass -File scripts\probar-todo.ps1
 ```
 
-El script construye los 10 contenedores, espera al gateway y corre `scripts/prueba-e2e.mjs`, que recorre por HTTPS y WSS los tres flujos y las funciones de consumidor y tienda (47 revisiones). Al final debe decir **TODO FUNCIONA**. Los logs de cada contenedor quedan en `logs/`.
+El script construye los 10 contenedores, espera al gateway y corre `scripts/prueba-e2e.mjs`, que recorre por HTTPS y WSS los tres flujos y las funciones de consumidor y tienda (53 revisiones). Al final debe decir **TODO FUNCIONA**. Los logs de cada contenedor quedan en `logs/`.
 
 Después abran en el navegador, en este orden
 

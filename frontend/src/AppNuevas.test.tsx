@@ -30,7 +30,7 @@ function iniciar(rol: string, establecimientoId: number | null) {
 
 function montar(ruta: string) {
   return render(
-    <MemoryRouter initialEntries={[ruta]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <MemoryRouter initialEntries={[ruta]}>
       <App wsUrl="ws://prueba/ws/ofertas" />
     </MemoryRouter>,
   );
