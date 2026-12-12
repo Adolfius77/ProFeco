@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+export MSYS_NO_PATHCONV=1
 cd "$(dirname "$0")"
 IP="${1:?Falta la IP de la laptop, ejemplo ./generar-certs.sh 192.168.1.50}"
 if command -v mkcert >/dev/null 2>&1; then
