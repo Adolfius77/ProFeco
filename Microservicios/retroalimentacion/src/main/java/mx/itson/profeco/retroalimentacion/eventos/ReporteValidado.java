@@ -2,7 +2,6 @@ package mx.itson.profeco.retroalimentacion.eventos;
 
 import java.math.BigDecimal;
 
-/** Contrato del evento. Debe ser identico al record de Sanciones. */
 public record ReporteValidado(
         String eventoId,
         Long reporteId,

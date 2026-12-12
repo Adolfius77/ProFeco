@@ -8,11 +8,6 @@ import org.jboss.logging.Logger;
 
 import java.time.LocalDateTime;
 
-/**
- * Cuenta reportes validados por establecimiento y registra una amonestacion
- * cada vez que el conteo llega a un multiplo del umbral. Solo llegan aqui reportes
- * VALIDADOS porque Retroalimentacion solo publica el evento al validar.
- */
 @ApplicationScoped
 public class ServicioSanciones {
 
@@ -27,11 +22,16 @@ public class ServicioSanciones {
 
     @Transactional
     public void procesar(ReporteValidado evento) {
-        if (ReporteProcesado.count("reporteId", evento.reporteId()) > 0) {
-            LOG.infof("Reporte %d ya estaba contado, se ignora", evento.reporteId());
+        if (evento.eventoId() == null || evento.eventoId().isBlank()) {
+            LOG.warnf("Evento del reporte %d sin eventoId, se ignora", evento.reporteId());
+            return;
+        }
+        if (ReporteProcesado.count("eventoId", evento.eventoId()) > 0) {
+            LOG.infof("Evento %s del reporte %d ya estaba contado, se ignora", evento.eventoId(), evento.reporteId());
             return;
         }
         ReporteProcesado procesado = new ReporteProcesado();
+        procesado.eventoId = evento.eventoId();
         procesado.reporteId = evento.reporteId();
         procesado.procesadoEn = LocalDateTime.now();
         procesado.persist();

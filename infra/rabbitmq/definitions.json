@@ -1,0 +1,137 @@
+{
+  "users": [
+    {
+      "name": "admin",
+      "password_hash": "aLki+BialkvJkL8aCid2wqfRdj6+JyvZzSIZX3IsMiO77LVz",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "administrator"
+      ],
+      "limits": {}
+    },
+    {
+      "name": "ofertas",
+      "password_hash": "6gGnrJfecD4NPb8jfm7DPY3pMn4wRNrWwKz7KnhHGPkFQw9Y",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [],
+      "limits": {}
+    },
+    {
+      "name": "notificaciones",
+      "password_hash": "bfX5852C1HICd8i662OJB+erSkV9LOzC74iH+r3zBCxG6tNJ",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [],
+      "limits": {}
+    },
+    {
+      "name": "retroalimentacion",
+      "password_hash": "dcxKGBGHJJlV06Ts5QYSM5kvTGm4yivfsE06E7wq72LRc/14",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [],
+      "limits": {}
+    },
+    {
+      "name": "sanciones",
+      "password_hash": "ryPXZzzSuB0yoNWwpV7FspjErQGG8AAXHLDeO4R/KtB8tmp9",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [],
+      "limits": {}
+    }
+  ],
+  "vhosts": [
+    {
+      "name": "/"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "admin",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    },
+    {
+      "user": "ofertas",
+      "vhost": "/",
+      "configure": "^profeco\\.ofertas$",
+      "write": "^profeco\\.ofertas$",
+      "read": "^$"
+    },
+    {
+      "user": "notificaciones",
+      "vhost": "/",
+      "configure": "^notificaciones\\.oferta-creada$",
+      "write": "^notificaciones\\.oferta-creada$",
+      "read": "^(notificaciones\\.oferta-creada|profeco\\.ofertas)$"
+    },
+    {
+      "user": "retroalimentacion",
+      "vhost": "/",
+      "configure": "^profeco\\.reportes$",
+      "write": "^profeco\\.reportes$",
+      "read": "^$"
+    },
+    {
+      "user": "sanciones",
+      "vhost": "/",
+      "configure": "^sanciones\\.reporte-validado$",
+      "write": "^sanciones\\.reporte-validado$",
+      "read": "^(sanciones\\.reporte-validado|profeco\\.reportes)$"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "profeco.ofertas",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "profeco.reportes",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "notificaciones.oferta-creada",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "sanciones.reporte-validado",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "profeco.ofertas",
+      "vhost": "/",
+      "destination": "notificaciones.oferta-creada",
+      "destination_type": "queue",
+      "routing_key": "oferta.creada",
+      "arguments": {}
+    },
+    {
+      "source": "profeco.reportes",
+      "vhost": "/",
+      "destination": "sanciones.reporte-validado",
+      "destination_type": "queue",
+      "routing_key": "reporte.validado",
+      "arguments": {}
+    }
+  ]
+}

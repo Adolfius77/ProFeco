@@ -25,17 +25,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
-/**
- * Recorrido 3. Validar es sincrono (ProFeCo espera confirmacion), sancionar es asincrono
- * porque Sanciones recibe el evento ReporteValidado por RabbitMQ.
- *
- * POST /api/reportes                     rol CONSUMIDOR   crea el reporte en PENDIENTE
- * GET  /api/reportes?estado=PENDIENTE    rol PROFECO      bandeja de validacion
- * PUT  /api/reportes/{id}/validar        rol PROFECO      VALIDADO y publica ReporteValidado
- * PUT  /api/reportes/{id}/rechazar       rol PROFECO      RECHAZADO, no cuenta para sanciones
- *
- * El 403 del consumidor que intenta validar lo da el gateway antes de llegar aqui.
- */
 @Path("/api/reportes")
 @Produces(MediaType.APPLICATION_JSON)
 public class ReporteResource {

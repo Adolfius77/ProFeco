@@ -10,7 +10,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/** Guarda cada reporteId ya contado para no sumarlo dos veces si RabbitMQ entrega el mensaje repetido. */
 @Entity
 @Table(name = "reportes_procesados")
 public class ReporteProcesado extends PanacheEntityBase {
@@ -19,7 +18,10 @@ public class ReporteProcesado extends PanacheEntityBase {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    @Column(name = "reporte_id", nullable = false, unique = true)
+    @Column(name = "evento_id", nullable = false, unique = true)
+    public String eventoId;
+
+    @Column(name = "reporte_id", nullable = false)
     public Long reporteId;
 
     @Column(name = "procesado_en", nullable = false)

@@ -8,7 +8,6 @@ import jakarta.inject.Inject;
 import mx.itson.profeco.sanciones.dominio.ServicioSanciones;
 import org.eclipse.microprofile.reactive.messaging.Incoming;
 
-/** Consume la cola sanciones.reporte-validado. Escribe en la base, por eso corre como bloqueante. */
 @ApplicationScoped
 public class ConsumidorReportes {
 

@@ -13,11 +13,6 @@ import mx.itson.profeco.sanciones.dominio.ServicioSanciones;
 
 import java.util.List;
 
-/**
- * Rol PROFECO (lo exige el gateway).
- * GET /api/sanciones/establecimientos          resumen de todos los establecimientos con reportes
- * GET /api/sanciones/establecimientos/{id}     resumen de uno
- */
 @Path("/api/sanciones")
 @Produces(MediaType.APPLICATION_JSON)
 public class SancionResource {

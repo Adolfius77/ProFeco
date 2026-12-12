@@ -1,0 +1,153 @@
+name: profeco
+
+x-servicio: &servicio
+  restart: unless-stopped
+  networks: [profeco-net]
+
+x-espera-datos: &espera-datos
+  mysql:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+
+  mysql:
+    <<: *servicio
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      USUARIOS_DB_PASS: ${USUARIOS_DB_PASS}
+      CATALOGO_DB_PASS: ${CATALOGO_DB_PASS}
+      OFERTAS_DB_PASS: ${OFERTAS_DB_PASS}
+      RETROALIMENTACION_DB_PASS: ${RETROALIMENTACION_DB_PASS}
+      SANCIONES_DB_PASS: ${SANCIONES_DB_PASS}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./infra/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  rabbitmq:
+    <<: *servicio
+    image: rabbitmq:4-management
+    volumes:
+      - ./infra/rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-profeco.conf:ro
+      - ./infra/rabbitmq/definitions.json:/etc/rabbitmq/definitions.json:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  usuarios:
+    <<: *servicio
+    build: ./Microservicios/usuarios
+    environment:
+      TZ: America/Hermosillo
+      DB_HOST: mysql
+      DB_PASS: ${USUARIOS_DB_PASS}
+      DEMO_CONTRASENA: ${DEMO_CONTRASENA}
+    volumes:
+      - ./infra/jwt/privateKey.pem:/jwt/privateKey.pem:ro
+    depends_on: *espera-datos
+
+  catalogo-precios:
+    <<: *servicio
+    build: ./Microservicios/catalogo-precios
+    environment:
+      TZ: America/Hermosillo
+      DB_HOST: mysql
+      DB_PASS: ${CATALOGO_DB_PASS}
+    depends_on: *espera-datos
+
+  ofertas:
+    <<: *servicio
+    build: ./Microservicios/ofertas
+    environment:
+      TZ: America/Hermosillo
+      DB_HOST: mysql
+      DB_PASS: ${OFERTAS_DB_PASS}
+      RABBIT_HOST: rabbitmq
+      RABBIT_PASS: ${OFERTAS_RABBIT_PASS}
+    depends_on: *espera-datos
+
+  retroalimentacion:
+    <<: *servicio
+    build: ./Microservicios/retroalimentacion
+    environment:
+      TZ: America/Hermosillo
+      DB_HOST: mysql
+      DB_PASS: ${RETROALIMENTACION_DB_PASS}
+      RABBIT_HOST: rabbitmq
+      RABBIT_PASS: ${RETROALIMENTACION_RABBIT_PASS}
+    depends_on: *espera-datos
+
+  sanciones:
+    <<: *servicio
+    build: ./Microservicios/sanciones
+    environment:
+      TZ: America/Hermosillo
+      DB_HOST: mysql
+      DB_PASS: ${SANCIONES_DB_PASS}
+      RABBIT_HOST: rabbitmq
+      RABBIT_PASS: ${SANCIONES_RABBIT_PASS}
+      UMBRAL_AMONESTACION: ${UMBRAL_AMONESTACION}
+    depends_on: *espera-datos
+
+  notificaciones:
+    <<: *servicio
+    build: ./Microservicios/notificaciones
+    environment:
+      TZ: America/Hermosillo
+      RABBIT_HOST: rabbitmq
+      RABBIT_PASS: ${NOTIFICACIONES_RABBIT_PASS}
+    depends_on: *espera-datos
+
+  api-gateway:
+    <<: *servicio
+    build: ./Microservicios/api-gateway
+    ports:
+      - "8443:8443"
+    environment:
+      TZ: America/Hermosillo
+      USUARIOS_URL: http://usuarios:8081
+      CATALOGO_URL: http://catalogo-precios:8082
+      OFERTAS_URL: http://ofertas:8083
+      RETROALIMENTACION_URL: http://retroalimentacion:8084
+      SANCIONES_URL: http://sanciones:8085
+      NOTIFICACIONES_WS_URL: ws://notificaciones:8086
+      WEB_ORIGINS: https://localhost,https://${LAPTOP_IP}
+    volumes:
+      - ./infra/certs:/certs:ro
+      - ./infra/jwt/publicKey.pem:/jwt/publicKey.pem:ro
+    depends_on:
+      - usuarios
+      - catalogo-precios
+      - ofertas
+      - retroalimentacion
+      - sanciones
+      - notificaciones
+
+  web:
+    <<: *servicio
+    build: ./frontend
+    ports:
+      - "443:443"
+    environment:
+      PROFECO_API_BASE_URL: ""
+      PROFECO_CSP_CONNECT: "https://*:8443 wss://*:8443"
+    volumes:
+      - ./infra/certs/cert.pem:/etc/nginx/certs/tls.crt:ro
+      - ./infra/certs/key.pem:/etc/nginx/certs/tls.key:ro
+    depends_on:
+      - api-gateway
+
+networks:
+  profeco-net:
+
+volumes:
+  mysql-data:

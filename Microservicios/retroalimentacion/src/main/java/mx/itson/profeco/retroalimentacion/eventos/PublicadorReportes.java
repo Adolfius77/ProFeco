@@ -8,7 +8,6 @@ import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 import org.jboss.logging.Logger;
 
-/** Publica ReporteValidado como JSON en el exchange profeco.reportes con routing key reporte.validado. */
 @ApplicationScoped
 public class PublicadorReportes {
 

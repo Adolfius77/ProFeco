@@ -1,4 +1,3 @@
-# Compila dentro de Docker para que nadie necesite la misma version local de Java o Maven
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY pom.xml .
