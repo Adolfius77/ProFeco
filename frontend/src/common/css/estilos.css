@@ -892,3 +892,53 @@ progress {
   text-decoration: line-through;
   opacity: 0.6;
 }
+
+.pagina--auth {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding-top: clamp(0.5rem, 5vh, 3rem);
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.pagina--auth h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+}
+
+.pagina--auth .formulario {
+  text-align: left;
+  gap: 1.1rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgb(16 24 22 / 6%), 0 12px 32px rgb(16 24 22 / 12%);
+}
+
+@media (min-width: 30rem) {
+  .pagina--auth .formulario {
+    padding: 2rem;
+  }
+}
+
+.pagina--auth .campo input {
+  transition: border-color 0.15s;
+}
+
+.pagina--auth .campo input:hover {
+  border-color: var(--c-primario);
+}
+
+.pagina--auth .boton--ancho {
+  min-height: 48px;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+}
+
+.pagina--auth a {
+  font-weight: 600;
+}
+
+.pagina--auth .texto-tenue:last-child {
+  padding-top: 1rem;
+  border-top: 1px solid var(--c-borde);
+}

@@ -35,7 +35,7 @@ export function RegistroPage() {
   };
 
   return (
-    <section className="pagina pagina--angosta">
+    <section className="pagina pagina--auth">
       <h1 tabIndex={-1}>Crear cuenta</h1>
       <p className="texto-tenue">
         Con tu cuenta puedes guardar tiendas favoritas, armar tu lista del súper, reportar precios y recibir ofertas en vivo.

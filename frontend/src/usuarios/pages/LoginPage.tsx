@@ -39,7 +39,7 @@ export function LoginPage() {
   const error = errorLocal ?? errorServidor;
 
   return (
-    <section className="pagina pagina--angosta">
+    <section className="pagina pagina--auth">
       <h1 tabIndex={-1}>Iniciar sesión</h1>
       {avisoSesion && (
         <Aviso tipo="advertencia" alCerrar={limpiarAvisoSesion}>
